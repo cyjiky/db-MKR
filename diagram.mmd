@@ -1,14 +1,15 @@
 erDiagram
-    CLIENTS ||--o{ ORDERS : "..."
-    TICKETS ||--o{ ORDERS: "..."
-    EVENTS ||--|{ TICKETS : "..."
-    LOCATIONS ||--o{ EVENTS : "..."
+    CLIENTS ||--o{ ORDERS : "makes"
+    ORDERS ||--|{ TICKETS : "has"
+    TICKET_TYPES ||--o{ TICKETS : "defines"
+    EVENTS ||--|{ TICKET_TYPES : "has"
+    LOCATIONS ||--o{ EVENTS : "hosts"
 
 
     LOCATIONS {
         int id PK
         string name
-        string adress 
+        string address 
         string city 
         bool parking
         int capacity 
@@ -19,31 +20,40 @@ erDiagram
         int location_id FK
         string name 
         timestamp event_datetime 
-        string event_type "TODO"
+        string event_type "CONCERT | FESTIVAL | THEATER | SPORT"
     }
 
     TICKETS {
         int id PK 
+        int ticket_type_id FK
+        int order_id FK
+        string ticket_code UK
+        string seat_info
+        decimal price
+    }
+
+    TICKET_TYPES {
+        int id PK
         int event_id FK 
         string type "VIP | DEFAULT | STUDENT"
-        string quantity
-        decimal price
+        decimal price 
+        int total_quantity
     }
 
     CLIENTS {
         int id PK
         string first_name 
         string last_name 
-        string phone_number 
-        string email
+        string phone_number UK
+        string email UK
+        string password_hash
+        timestamp created_at 
     }
 
     ORDERS {
         int id PK
-        int client_id FK 
-        int ticket_id FK 
-        int count 
+        int client_id FK
         decimal total_price
-        string status "PAID | CANCELLED | RETURN"
+        string status "PENDING | PAID | CANCELLED | RETURN"
         timestamp order_date 
     }
