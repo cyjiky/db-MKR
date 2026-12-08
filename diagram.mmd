@@ -1,0 +1,36 @@
+erDiagram
+    PLAYGROUND {
+        int id PK
+        string name
+        string placing
+        string parking
+    }
+
+    ACTIONS {
+        int id PK
+        string action_name 
+        date date 
+        time time
+        string type_action-TODO
+    }
+
+    TIKETS {
+        int id PK 
+        string type "VIP | DEFAULT | STUDENT"
+        int preis
+    }
+
+    CLIENTS {
+        int id PK
+        string name 
+        string phone_number 
+        string email "NULL"   
+    }
+
+    ORDERS {
+        int client_id FK 
+        int tiket_id FK 
+        int count 
+        int preis
+        date order_date 
+    }
