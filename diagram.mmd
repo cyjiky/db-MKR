@@ -1,36 +1,49 @@
 erDiagram
-    PLAYGROUND {
+    CLIENTS ||--o{ ORDERS : "..."
+    TICKETS ||--o{ ORDERS: "..."
+    EVENTS ||--|{ TICKETS : "..."
+    LOCATIONS ||--o{ EVENTS : "..."
+
+
+    LOCATIONS {
         int id PK
         string name
-        string placing
-        string parking
+        string adress 
+        string city 
+        bool parking
+        int capacity 
     }
 
-    ACTIONS {
+    EVENTS {
         int id PK
-        string action_name 
-        date date 
-        time time
-        string type_action-TODO
+        int location_id FK
+        string name 
+        timestamp event_datetime 
+        string event_type "TODO"
     }
 
-    TIKETS {
+    TICKETS {
         int id PK 
+        int event_id FK 
         string type "VIP | DEFAULT | STUDENT"
-        int preis
+        string quantity
+        decimal price
     }
 
     CLIENTS {
         int id PK
-        string name 
+        string first_name 
+        string last_name 
         string phone_number 
-        string email "NULL"   
+        string email
     }
 
     ORDERS {
+        int id PK
         int client_id FK 
-        int tiket_id FK 
+        int ticket_id FK 
         int count 
-        int preis
-        date order_date 
+        decimal total_price
+        string status "PAID | CANCELLED | RETURN"
+        timestamp order_date 
     }
