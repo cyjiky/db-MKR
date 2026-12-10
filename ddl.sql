@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS ticket_types (
 	price DECIMAL(10, 2) CHECK (price >= 0) NOT NULL,
 	type VARCHAR(30) NOT NULL
         CHECK (type IN ('VIP', 'DEFAULT', 'STUDENT')),
-	total_quantity INTEGER NOT NULL CHECK (total_quantity >= 0)
+	total_quantity INTEGER NOT NULL CHECK (total_quantity >= 0),
+	UNIQUE(event_id, type)
 );
 
 CREATE TABLE IF NOT EXISTS clients (
@@ -38,7 +39,7 @@ CREATE TABLE IF NOT EXISTS clients (
 CREATE TABLE IF NOT EXISTS orders (
 	id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	client_id BIGINT NOT NULL REFERENCES clients(id) ON DELETE RESTRICT,
-	total_price DECIMAL(10, 2) CHECK (total_price >= 0) NOT NULL DEFAULT 0.00,
+	total_price DECIMAL(10, 2) CHECK (total_price >= 0) DEFAULT 0.00,
 	status VARCHAR(30) NOT NULL DEFAULT 'PENDING'
         CHECK (status IN ('PENDING', 'PAID', 'CANCELLED', 'RETURN')),
 	order_date TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL
